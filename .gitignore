@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Datos y modelos: demasiado grandes para git
+data/**
+!data/**/
+!data/**/.gitkeep
+dataset/
+models/
+*.gguf
+*.safetensors
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Obsidian: estado local de la interfaz
+docs/.obsidian/workspace*.json
+
+# Android
+android/.gradle/
+android/build/
+android/local.properties
+
+# Sistema
+.DS_Store
+Thumbs.db
+.env

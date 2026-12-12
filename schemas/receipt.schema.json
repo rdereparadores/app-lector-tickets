@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "Item": {
+      "additionalProperties": false,
+      "description": "Una línea de producto del ticket.",
+      "properties": {
+        "name": {
+          "description": "Texto del producto tal como aparece impreso.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "qty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unidades, o peso en productos a granel.",
+          "title": "Qty"
+        },
+        "unit_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Precio por unidad o por kilo.",
+          "title": "Unit Price"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Importe de la línea.",
+          "title": "Total"
+        }
+      },
+      "required": [
+        "name",
+        "qty",
+        "unit_price",
+        "total"
+      ],
+      "title": "Item",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido estructurado de un ticket de compra.",
+  "properties": {
+    "merchant": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Nombre comercial del establecimiento.",
+      "title": "Merchant"
+    },
+    "date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Fecha de la compra, AAAA-MM-DD.",
+      "title": "Date"
+    },
+    "time": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{2}:\\d{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Hora de la compra, HH:MM.",
+      "title": "Time"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Código ISO 4217, p. ej. EUR.",
+      "title": "Currency"
+    },
+    "items": {
+      "description": "Líneas de producto, en el orden impreso.",
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "discount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Descuento global, como importe positivo.",
+      "title": "Discount"
+    },
+    "tip": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Propina o servicio cobrado aparte.",
+      "title": "Tip"
+    },
+    "tax": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Suma de todos los impuestos.",
+      "title": "Tax"
+    },
+    "total": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Importe final a pagar.",
+      "title": "Total"
+    },
+    "payment_method": {
+      "anyOf": [
+        {
+          "enum": [
+            "cash",
+            "card",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Forma de pago, si el ticket la indica.",
+      "title": "Payment Method"
+    }
+  },
+  "required": [
+    "merchant",
+    "date",
+    "time",
+    "currency",
+    "items",
+    "discount",
+    "tip",
+    "tax",
+    "total",
+    "payment_method"
+  ],
+  "title": "Receipt",
+  "type": "object"
+}
