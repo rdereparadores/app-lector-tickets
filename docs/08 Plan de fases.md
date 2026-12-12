@@ -38,7 +38,7 @@ Detalle en [[02 Datos y etiquetado]].
 - [x] 1.1 Crear repositorio git, entorno con `uv` y estructura de carpetas.
 - [x] 1.2 Inventario del dataset: número de tickets, reales frente a sintéticos, idiomas, comercios, duplicados, calidad de imagen. Resultado en [[Inventario del dataset]].
 - [x] 1.3 Esquema en Pydantic (`schema.py`) y exportación a JSON Schema.
-- [ ] 1.4 Guía de anotación con casos límite: descuentos, varios tipos de IVA, productos por peso, propinas, tickets cortados.
+- [x] 1.4 Guía de anotación con casos límite: descuentos, varios tipos de IVA, productos por peso, propinas, tickets cortados. Resultado en [[Guía de anotación]].
 - [ ] 1.5 Preetiquetado con el modelo profesor: un subagente de Claude por lote de imágenes.
 - [ ] 1.6 Revisión humana en Label Studio.
 - [ ] 1.7 Validación automática: esquema correcto y suma de líneas igual al total.
@@ -71,10 +71,11 @@ Detalle en [[04 Evaluación]].
 Detalle en [[03 Entrenamiento]].
 
 - [ ] 3.1 Preparar el dataset en formato `messages` y el notebook de entrenamiento con Unsloth.
+- [ ] 3.1b Aumento de datos al vuelo, solo en train: rotación leve, perspectiva, brillo, contraste, desenfoque, ruido, compresión JPEG y sombras. Sin volteos ni recortes que corten líneas.
 - [ ] 3.2 Primer entrenamiento de VisionPsy2-850M con configuración por defecto.
 - [ ] 3.3 Ajuste de hiperparámetros: rango de LoRA, tasa de aprendizaje, épocas, resolución de imagen.
 - [ ] 3.4 Entrenar los modelos de control: Qwen3.5-0.8B y Qwen3.5-2B, con la misma receta.
-- [ ] 3.5 Ablaciones: con y sin capas de visión, con y sin sintéticos, con y sin CORD.
+- [ ] 3.5 Ablaciones: con y sin capas de visión, con y sin sintéticos, con y sin CORD, con y sin aumento al vuelo.
 - [ ] 3.6 Análisis de errores del mejor modelo.
 - [ ] 3.7 Opcional: GRPO con recompensa de F1 y coherencia aritmética.
 

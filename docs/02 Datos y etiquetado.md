@@ -24,7 +24,7 @@ uv run python -m tickets.schema
 | `items` | lista | Líneas en el orden impreso |
 | `items[].name` | texto | Producto tal como aparece |
 | `items[].qty` | número o `null` | Unidades, o peso con hasta 3 decimales |
-| `items[].unit_price` | importe o `null` | Precio por unidad o por kilo |
+| `items[].unit_price` | importe o `null` | Precio por unidad, kilo o litro; admite tres decimales (`1.914`) |
 | `items[].total` | importe o `null` | Importe de la línea; negativo si es un descuento |
 | `discount` | importe o `null` | Descuento global, en positivo |
 | `tip` | importe o `null` | Propina o servicio |
@@ -53,6 +53,8 @@ uv run python -m tickets.schema
 El ticket completo de `muestra-01` ocupa 569 caracteres.
 
 ## Proceso de etiquetado
+
+Las reglas de qué se anota y cómo están en [[Guía de anotación]].
 
 1. **Tickets sintéticos**: si el generador conserva los datos de origen, la etiqueta sale gratis. Si no, se tratan como los reales.
 2. **Tickets reales**: preetiquetado con el modelo profesor y corrección humana en Label Studio.

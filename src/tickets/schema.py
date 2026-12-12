@@ -33,6 +33,8 @@ def _round(digits: int):
 
 # Importes en la moneda del ticket, con dos decimales. Admiten negativos (descuentos).
 Money = Annotated[float, _round(2)]
+# Precio unitario: hasta tres decimales, como el combustible (1,914 €/L).
+UnitPrice = Annotated[float, _round(3)]
 # Cantidades: unidades enteras o peso/volumen con hasta tres decimales.
 Quantity = Annotated[float, _round(3)]
 
@@ -44,7 +46,7 @@ class Item(BaseModel):
 
     name: str = Field(min_length=1, description="Texto del producto tal como aparece impreso.")
     qty: Quantity | None = Field(description="Unidades, o peso en productos a granel.")
-    unit_price: Money | None = Field(description="Precio por unidad o por kilo.")
+    unit_price: UnitPrice | None = Field(description="Precio por unidad o por kilo.")
     total: Money | None = Field(description="Importe de la línea.")
 
 
@@ -67,12 +69,16 @@ class Receipt(BaseModel):
     )
 
 
-def _format_number(value: float, money: bool) -> str:
-    if money:
-        return f"{value:.2f}"
-    # Cantidad: sin ceros sobrantes ("3", "0.154").
-    text = format(Decimal(str(value)).normalize(), "f")
-    return "0" if text == "-0" else text
+def _format_number(value: float, key: str | None) -> str:
+    if key == "qty":
+        # Cantidad: sin ceros sobrantes ("3", "0.154").
+        text = format(Decimal(str(value)).normalize(), "f")
+        return "0" if text == "-0" else text
+    if key == "unit_price":
+        # Dos decimales, o tres si el tercero no es cero ("1.30", "1.914").
+        text = f"{value:.3f}"
+        return text.removesuffix("0")
+    return f"{value:.2f}"
 
 
 def _encode(value, key: str | None = None) -> str:
@@ -84,7 +90,7 @@ def _encode(value, key: str | None = None) -> str:
     if isinstance(value, list):
         return "[" + ",".join(_encode(v) for v in value) + "]"
     if isinstance(value, float):
-        return _format_number(value, money=key != "qty")
+        return _format_number(value, key)
     return json.dumps(value, ensure_ascii=False)
 
 
@@ -92,7 +98,8 @@ def to_canonical_json(receipt: Receipt) -> str:
     """Serialización canónica: una sola forma de escribir cada ticket.
 
     Claves siempre presentes y en el orden del esquema, sin espacios,
-    importes con dos decimales y cantidades sin ceros sobrantes.
+    importes con dos decimales (el precio unitario admite un tercero)
+    y cantidades sin ceros sobrantes.
     Es el texto que el modelo aprende a generar.
     """
     return _encode(receipt.model_dump(mode="json"))

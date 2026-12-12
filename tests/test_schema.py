@@ -54,6 +54,12 @@ def test_producto_por_peso():
     assert '"qty":0.154,"unit_price":7.50,"total":1.16' in to_canonical_json(receipt)
 
 
+def test_precio_unitario_con_tres_decimales():
+    item = {"name": "HI ENERGY DIESEL", "qty": 20, "unit_price": 1.914, "total": 38.28}
+    receipt = Receipt.model_validate({**MUESTRA_01, "items": [item]})
+    assert '"qty":20,"unit_price":1.914,"total":38.28' in to_canonical_json(receipt)
+
+
 def test_linea_de_descuento_negativa():
     item = {"name": "DESCUENTO", "qty": None, "unit_price": None, "total": -2.55}
     receipt = Receipt.model_validate({**MUESTRA_01, "items": [item]})

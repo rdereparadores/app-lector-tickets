@@ -36,7 +36,7 @@ graph LR
 7. [[07 Integración Tricount]]
 8. [[08 Plan de fases]]
 
-Apoyo: [[Inventario del dataset]] · [[Preguntas abiertas]] · [[Fuentes]]
+Apoyo: [[Guía de anotación]] · [[Inventario del dataset]] · [[Preguntas abiertas]] · [[Fuentes]]
 
 ## Estado
 

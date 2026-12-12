@@ -52,7 +52,29 @@ model = FastVisionModel.get_peft_model(
 1. El fine-tune enseña el esquema de [[02 Datos y etiquetado]].
 2. En inferencia, una gramática GBNF o JSON Schema de llama.cpp garantiza JSON válido.
 
+## Aumento de datos
+
+Dos tipos, con sitios distintos en el proyecto:
+
+| Tipo | Ejemplos | Etiqueta | Cuándo |
+|---|---|---|---|
+| Conserva la etiqueta | Rotación leve, perspectiva, brillo, desenfoque, ruido, JPEG, sombras | La misma | Al vuelo, durante el entrenamiento |
+| Cambia la etiqueta | Variantes generadas con ChatGPT y Gemini | Nueva | Antes de etiquetar (fase 1) |
+
+Reglas del aumento al vuelo:
+
+- Solo sobre train. Validación y test nunca se aumentan.
+- Se aplica después de partir, para que copias del mismo ticket no crucen de train a test.
+- Sin volteo horizontal: deja el texto en espejo.
+- Sin recortes que corten líneas: cambiarían la etiqueta.
+- Rotación máxima de unos 10° y desenfoque suave: lo que una persona no puede leer no debe aprenderse.
+
+> [!note] Límite
+> El aumento al vuelo no añade plantillas nuevas. La variedad de formatos viene de más tickets reales, de las variantes generadas y, si hiciera falta, de un generador propio que renderice tickets a partir de un JSON.
+
 ## Ablaciones para la memoria
+
+- Con y sin aumento al vuelo.
 
 - Con y sin capas de visión (`finetune_vision_layers`).
 - Con y sin tickets sintéticos.
