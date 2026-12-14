@@ -1,0 +1,25 @@
+{
+  "device": "SM-F966B",
+  "soc": "SM8750",
+  "model": "visionpsy2-850m-lr5e-4_Q4_K_M_mm-q8_0",
+  "split": "test",
+  "pc_resize": false,
+  "threads": 6,
+  "grammar": true,
+  "accelerator": "npu",
+  "accelerator_used": [
+    "npu"
+  ],
+  "tickets": 10,
+  "valid": 10,
+  "same_as_pc": 5,
+  "load_seconds": 3.31,
+  "prompt_seconds_mean": 0.49,
+  "generation_seconds_mean": 2.43,
+  "total_seconds_mean": 2.92,
+  "total_seconds_max": 6.68,
+  "prompt_tokens_mean": 663,
+  "output_tokens_mean": 174,
+  "peak_rss_mb": 656,
+  "tokens_per_second": 71.5
+}

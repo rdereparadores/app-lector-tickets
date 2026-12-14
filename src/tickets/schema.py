@@ -57,7 +57,11 @@ class Receipt(BaseModel):
 
     merchant: str | None = Field(description="Nombre comercial del establecimiento.")
     date: datetime.date | None = Field(description="Fecha de la compra, AAAA-MM-DD.")
-    time: str | None = Field(pattern=r"^\d{2}:\d{2}$", description="Hora de la compra, HH:MM.")
+    # [0-9] y no \d: el conversor de esquema a gramática de llama.cpp ignora \d
+    # y dejaría pasar cualquier texto.
+    time: str | None = Field(
+        pattern=r"^[0-9]{2}:[0-9]{2}$", description="Hora de la compra, HH:MM."
+    )
     currency: str | None = Field(pattern=r"^[A-Z]{3}$", description="Código ISO 4217, p. ej. EUR.")
     items: list[Item] = Field(description="Líneas de producto, en el orden impreso.")
     discount: Money | None = Field(description="Descuento global, como importe positivo.")

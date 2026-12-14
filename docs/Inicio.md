@@ -8,42 +8,44 @@ date: 2026-12-10
 
 # Lector de tickets on-device
 
-Proyecto de la asignatura AAP (Aprendizaje Automático y Aprendizaje Profundo). Objetivo: una app Android que, con procesamiento local, convierte la foto de un ticket en JSON estructurado.
+Proyecto de la asignatura AAP (Aprendizaje Automático y Aprendizaje Profundo). Una app Android que convierte la foto de un ticket en JSON estructurado, con todo el procesamiento dentro del móvil.
 
-> [!abstract] Resumen de la propuesta
-> Afinar **VisionPsy2-850M** con Unsloth (QLoRA) sobre tickets etiquetados, exportarlo a GGUF y ejecutarlo en Android con llama.cpp, forzando JSON válido mediante gramática.
-
-## Flujo completo
+> [!abstract] En una frase
+> **VisionPsy2-850M** afinado con Unsloth (LoRA) sobre tickets etiquetados, exportado a GGUF y ejecutado en Android con llama.cpp, con el JSON forzado por una gramática.
 
 ```mermaid
 graph LR
-    A[Tickets reales y sintéticos] --> B[Etiquetado]
-    B --> C[Fine-tune con Unsloth]
-    C --> D[Evaluación]
-    D --> E[Exportación GGUF]
-    E --> F[App Android]
-    F --> G[Reparto de gastos / Tricount]
+    A[Datos] --> B[Entrenamiento]
+    B --> C[Evaluación]
+    C --> D[Exportación]
+    D --> E[App Android]
+    E --> F[Tricount]
 ```
 
-## Notas
+## Cómo se hizo
 
-1. [[01 Modelo base]]
-2. [[02 Datos y etiquetado]]
-3. [[03 Entrenamiento]]
-4. [[04 Evaluación]]
-5. [[05 Exportación]]
-6. [[06 App Android]]
-7. [[07 Integración Tricount]]
-8. [[08 Plan de fases]]
+- [[Desarrollo]]: el proyecto de principio a fin. Fases, experimentos, resultados, decisiones, limitaciones y uso de IA. **Es el único documento con la historia.**
 
-Apoyo: [[Guía de anotación]] · [[Inventario del dataset]] · [[Preguntas abiertas]] · [[Fuentes]]
+## Cómo es y cómo se usa
 
-## Estado
+En el orden del flujo:
 
-- [x] Investigación y propuesta
-- [ ] Esquema JSON y pipeline de etiquetado
-- [ ] Baselines
-- [ ] Fine-tune y ablaciones
-- [ ] Exportación y validación en PC
-- [ ] App Android
-- [ ] Memoria
+1. [[Datos]]: esquema, etiquetado, particiones y comandos.
+2. [[Entrenamiento]]: configuración final, entorno y notebook.
+3. [[Evaluación]]: métricas, arnés, baseline e inferencia.
+4. [[Exportación]]: GGUF, cuantización y gramática.
+5. [[App Android]]: qué hace, cómo se compila y su código.
+6. [[Tricount]]: la integración y la API.
+
+## Referencia
+
+- [[Guía de anotación]]: reglas para etiquetar un ticket.
+- [[Ficha del dataset]]: tamaños, distribución y límites.
+- [[Fuentes]]: enlaces consultados.
+
+## Cómo se mantiene
+
+- Las notas describen el **estado actual**: cómo es y cómo se usa. Lo que deja de aplicar se borra.
+- La historia, las decisiones y lo pendiente van solo en [[Desarrollo]].
+- Las cifras del dataset van solo en [[Ficha del dataset]].
+- Las gráficas de `figuras/` se regeneran con `uv run python scripts/make_figures.py`.

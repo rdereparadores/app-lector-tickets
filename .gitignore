@@ -11,12 +11,14 @@ data/**
 !data/**/
 !data/**/.gitkeep
 dataset/
+predictions/
 models/
 *.gguf
 *.safetensors
 
 # Notebooks
 .ipynb_checkpoints/
+unsloth_compiled_cache/
 
 # Obsidian: estado local de la interfaz
 docs/.obsidian/workspace*.json
@@ -30,3 +32,18 @@ android/local.properties
 .DS_Store
 Thumbs.db
 .env
+
+# Label Studio: entorno aparte para la revisión humana
+.venv-labelstudio/
+
+# Entorno aparte para entrenar (torch con CUDA y Unsloth)
+.venv-train/
+
+# Herramientas de Android (JDK, Gradle, SDK, llama.cpp precompilado): se instalan en local
+/tools/
+android/app/build/
+android/app/.cxx/
+android/.kotlin/
+
+# Claude Code: configuración local
+.claude/

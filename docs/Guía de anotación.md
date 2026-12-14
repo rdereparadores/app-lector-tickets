@@ -9,7 +9,7 @@ date: 2026-12-12
 
 # Guía de anotación
 
-Reglas para convertir la imagen de un ticket en una etiqueta JSON. Las siguen el modelo profesor y la persona que revisa. El esquema está en [[02 Datos y etiquetado]].
+Reglas para convertir la imagen de un ticket en una etiqueta JSON. Las siguen el modelo profesor y la persona que revisa. El esquema está en [[Datos]].
 
 > [!important] Principio único
 > **Se anota solo lo que está impreso y se lee con certeza.** Lo que no aparece, no se ve o no se lee con seguridad es `null`. No se calcula, no se deduce y no se corrige nada.
@@ -39,24 +39,38 @@ Los importes llevan dos decimales. El precio unitario admite un tercero cuando e
 
 El texto se copia tal cual: mismas mayúsculas, abreviaturas y acentos que el papel. No se traduce ni se expande (`C. COLOMBIA ALU` se queda así).
 
+- **Erratas.** Una errata impresa se copia sin corregir: `TOSTADA EXTREÑA`, `Tarta de chocclate`.
+- **Carácter con tinta incompleta.** Se anota si su forma visible solo admite una lectura: una `O` con el trazo abierto es `O`. Si admite dos lecturas en la cantidad o el precio unitario, ese campo es `null` y la fila se conserva. Si lo dudoso es el importe de la fila, se omite la fila entera (regla de fila ilegible). En un nombre se anota la lectura más probable.
+- **Espacios.** Varios espacios seguidos se reducen a uno.
+- **Puntuación suelta al final.** Se quita, sea punto, coma o punto y coma: `bacon,` es `bacon`. El punto de una abreviatura se conserva: `2 ROL.`
+- **Nombre en dos líneas.** Se une con un espacio.
+
 ## Cabecera
 
 ### `merchant`
 
 - El nombre comercial más destacado de la cabecera o del logotipo.
 - Si aparecen nombre comercial y razón social, se elige el comercial: `Farggi`, no `Farggi-Loft, S.L.`
-- Si solo hay razón social, se usa esa.
-- Con dos líneas comerciales, la primera.
+- Si solo hay razón social, se copia entera, con la forma jurídica y la puntuación impresas: `SUPERMERCADOS ALBORADA, S.A.`, `MERCADONA S.A.`
+- Si el logotipo y una línea de texto difieren, manda el logotipo: `ASADOR EL PORTALÓN`, no `RESTAURANTE ASADOR EL PORTALÓN`.
+- Dos líneas del mismo tamaño que forman un solo nombre se unen con un espacio: `Bar` / `CENTRAL` es `Bar CENTRAL`. Si son dos nombres distintos, o van separados por `/`, el primero.
 - Sin dirección, ciudad ni NIF.
-- Se quitan la palabra genérica y la localidad que acompañan a la marca: `Restaurante McDonald's Sestao` es `McDonald's`.
+- **Palabra genérica** (`BAR`, `CAFETERÍA`, `MESÓN`, `FARMACIA`, `SUPERMERCADOS`, `ESTACIÓN DE SERVICIO`...). Se conserva si va en la misma línea y con el mismo tamaño que el nombre: `BAR CENTRAL`, `CAFETERIA FACULTAD DE DERECHO`, `FARMACIA LDO. CARLOS ALONSO`. Se quita solo si va en letra claramente más pequeña que el nombre: `Cafetería` pequeño sobre `Avenida 55` grande es `Avenida 55`. Si va en una línea aparte pero es igual o mayor que el nombre, se une: `FARMÀCIA` grande sobre `ESTHER COLLADO` es `FARMÀCIA ESTHER COLLADO`. Dos palabras genéricas seguidas se tratan igual (`BAR CAFETERÍA EL RECREO`).
+- La razón social sola se copia entera aunque empiece por una palabra genérica (`SUPERMERCADOS EL PRADO, S.A.`).
+- Un logotipo sin texto legible (un dibujo, un número) no cuenta como nombre.
+- No se unifica entre tickets: si uno imprime `CAFETERÍA` y otro `CAFETERIA`, cada etiqueta copia el suyo.
+- **Localidad y ubicación.** Se quitan si son un añadido al nombre: `- PUESTO 14`, `(MADRID)`, `AP-68 KM 252`, la ciudad tras la marca. Se conservan si forman parte del nombre: `MESÓN EL PORTÓN DE SEGOVIA`.
+- Solo cuenta lo impreso en el propio ticket. Logotipos de cartas, bolsas o soportes que salen en la foto se ignoran.
 - Las letras espaciadas se juntan (`A L D I` es `ALDI`) y se quitan adornos como asteriscos.
 - Tapado, tachado o cortado: `null`.
 
 ### `date` y `time`
 
 - Fecha y hora de la compra o de emisión del ticket.
-- Año de dos cifras: `26` es `2026`.
+- Año de dos cifras: `AA` es `20AA`. `26` es `2026`, `21` es `2021`.
 - Si hay varias fechas (emisión, impresión, caducidad de devolución), la de la venta.
+- Si la única fecha u hora está en el justificante de tarjeta, se usa esa.
+- En entradas y billetes, si solo hay fecha de uso, se anota. En aparcamientos, la hora de salida o pago.
 - Si hay varias horas, la de la cabecera de venta, no la del justificante de tarjeta. Si van juntas (`13:32 (13:31)`), la primera.
 - Orden día/mes, salvo en tickets de Estados Unidos, que usan mes/día: `09/03/20` en un ticket de Nueva York es `2020-09-03`.
 - Fecha sin hora: `time` es `null`, y al revés.
@@ -69,6 +83,8 @@ El texto se copia tal cual: mismas mayúsculas, abreviaturas y acentos que el pa
 | `$` y el país se lee en la dirección | código de ese país (`USD`, `ARS`) |
 | `$` sin país legible | `null` |
 | Nada | `null` |
+
+Si la moneda solo aparece en el justificante de tarjeta (`10,37 EUR`), cuenta.
 
 ## Líneas de producto: `items`
 
@@ -102,6 +118,8 @@ Si la fila tiene un único número, ese número es `total`.
 {"name":"BOLLERIA GRANEL","qty":0.154,"unit_price":7.50,"total":1.16}
 ```
 
+`qty` es el peso aunque la fila del nombre lleve una cantidad entera. Un peso escrito dentro de la descripción es nombre y `qty` queda `null`: `Tomate Rama (0,850 kg)`. Si además hay columna de cantidad, `qty` es la de la columna: `1 MANDARINA 2 KG` da `qty` 1 y nombre `MANDARINA 2 KG`.
+
 **Sublíneas sin precio.** Salsas de un menú, `SIN COMPLEMENTO`, `sin cebolla`: no se anotan.
 
 **Descuento ligado a un producto.** Una fila propia con importe negativo. Es un item más.
@@ -110,9 +128,11 @@ Si la fila tiene un único número, ese número es `total`.
 {"name":"DESCUENTO","qty":null,"unit_price":null,"total":-2.55}
 ```
 
-**Línea anulada o devolución.** Se anota como está impresa, con sus signos negativos.
+Si la fila del descuento lleva cantidad y precio impresos (`1 -1,00 -1,00`), se anotan también.
 
-**Suplementos y servicios.** `SERVICIO TERRAZA`, `Pan y cubierto`, bolsas, envases: son items normales.
+**Línea anulada o devolución.** Se anota como está impresa, con sus signos negativos. Una anulación con importe `0,00` también es un item.
+
+**Suplementos y servicios.** `SERVICIO TERRAZA`, `Pan y cubierto`, bolsas, envases: son items normales. Un cargo de servicio impreso dentro de la lista de productos es un item y `tip` queda `null`. Una sublínea con importe propio (`cargo por tortilla "SIN CEBOLLA" 1,00`) es un item.
 
 **Línea repetida.** Si el mismo producto aparece dos veces, se anotan dos items. No se agrupan.
 
@@ -122,7 +142,7 @@ Si la fila tiene un único número, ese número es `total`.
 
 **Filas de resultado.** `PRECIO CON DESCUENTO`, subtotales parciales y totales por sección no son productos y no se anotan. El producto se anota a su precio original y el descuento como item negativo.
 
-**Columnas desplazadas.** Con el papel curvado o en perspectiva, los importes pueden quedar una fila por encima o por debajo de su nombre. Si hay tantos nombres como importes, se emparejan por orden. Si no coinciden, se omiten las filas dudosas.
+**Columnas desplazadas.** Con el papel curvado o en perspectiva, los importes pueden quedar una fila por encima o por debajo de su nombre. Si hay tantos nombres como importes, se emparejan por orden. Si no coinciden, se omiten las filas dudosas; si no se sabe cuál sobra, `items` queda vacío (`[]`). El emparejado por orden vale también para los precios unitarios, la tabla de IVA y los importes del pie. Si hay menos precios unitarios que filas, se asignan solo cuando cantidad por precio da el importe de la fila; si no, `unit_price` es `null`.
 
 **Producto en vertical.** En gasolineras el producto se imprime como pares clave y valor (`PRODUCTO`, `VOLUMEN`, `PRECIO/LITRO`, `IMPORTE`). Es un solo item.
 
@@ -135,6 +155,8 @@ Si la fila tiene un único número, ese número es `total`.
 Descuento global sobre el conjunto del ticket, en positivo: `Descuento: - 6.30` es `6.30`. Los descuentos de una línea concreta van en `items`.
 
 Si hay varios descuentos globales impresos (bonificaciones, promociones), se suman: `4,00 + 1,53 + 5,00` es `10.53`.
+
+Solo importes: una bonificación expresada como tarifa (`0,05 €/L`) sin importe es `null`.
 
 ### `tip`
 
@@ -151,6 +173,8 @@ Solo la propina o cargo de servicio **cobrado** e impreso aparte del total de pr
 
 - El importe final cobrado.
 - Después de descuentos. Si hay rebajas impresas tras la fila `Total`, vale el importe finalmente cobrado: `Total 38,28` seguido de bonificaciones y `VISA 27,75` da `27.75`.
+- Si la rebaja impresa tras `Total` no se refleja en ningún importe cobrado, `total` es el `Total` impreso y la rebaja va en `discount`.
+- `SUMA` cuenta como total si no hay otra fila de total.
 - Si hay `Total` y `Total con propina sugerida`, se anota el primero.
 - No es `Entregado`, ni `Cambio`, ni `Subtotal`.
 
@@ -165,6 +189,13 @@ Solo la propina o cargo de servicio **cobrado** e impreso aparte del total de pr
 
 `Contado` cuenta como pago solo cuando describe el pago. `Cliente: Contado` describe al cliente y no dice nada del pago.
 
+Manda el medio de pago nombrado (`VISA`, `TARJETA`, `EFECTIVO`):
+
+- `Entregado` y `Cambio` junto a una línea `VISA` o `TARJETA` con importe: `card`. `Entregado` es solo el importe tecleado.
+- `Entregado` y `Cambio` sin ningún medio nombrado: `cash`. Un número de tarjeta suelto en la cabecera (suele ser de fidelización) no cuenta como medio.
+- Dos medios distintos nombrados, como `EFECTIVO` y `TARJ. BANCARIA`: `other`.
+- Una abreviatura que puede ser un medio de pago pero no se entiende con certeza (`ENTREGA: 13,00 VI`, ¿VISA?): `null`, aunque haya entrega y cambio.
+
 ## Tickets problemáticos
 
 | Situación | Qué hacer |
@@ -175,6 +206,8 @@ Solo la propina o cargo de servicio **cobrado** e impreso aparte del total de pr
 | Texto del reverso que se transparenta | Se ignora |
 | Dato tapado por quien publicó la foto | `null` |
 | Dos fotos del mismo ticket | La misma etiqueta para las dos |
+| Varios tickets en la foto | Se anota solo el completo y en primer plano |
+| Foto girada o boca abajo | Se gira antes de leer; un 9 invertido parece un 6 |
 | Ticket sintético con sumas que no cuadran | Se anota lo impreso |
 | Ticket sin productos (donación, recarga) | La fila con importe es el único item |
 
@@ -193,14 +226,6 @@ Por qué cada valor:
 - `tax`: `Total Iva: 1,51`. La base de 15,09 no se anota.
 - `payment_method`: el ticket no lo indica.
 
-## Revisión
+## Cuando la guía no basta
 
-1. El profesor genera la etiqueta siguiendo esta guía.
-2. La validación automática comprueba el esquema y la aritmética (tarea 1.7 de [[08 Plan de fases]]).
-3. Una persona revisa las etiquetas marcadas y una muestra de las demás.
-4. Toda duda que esta guía no resuelva se añade aquí como regla nueva antes de seguir.
-
-## Historial
-
-- 2026-12-12: primera versión.
-- 2026-12-12: 16 reglas añadidas tras un piloto de 20 imágenes: fila de peso encima o debajo, filas de resultado, cantidad frente a nombre, códigos y puntos fuera del nombre, campo destruido, columnas desplazadas, producto en vertical, justificante de tarjeta, normalización de `merchant`, fechas de EE. UU., varias horas, suma de descuentos globales, total cobrado, `TCR` y `Contado`, y precio unitario con tres decimales.
+Toda duda que esta guía no resuelva se añade aquí como regla antes de seguir, y las etiquetas ya hechas a las que afecte se releen. Cómo se llegó a estas reglas, en [[Desarrollo]].

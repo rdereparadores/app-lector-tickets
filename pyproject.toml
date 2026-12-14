@@ -5,8 +5,12 @@ description = "Lector de tickets on-device: de imagen a JSON estructurado"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "anls-star>=2.0.0",
+    "onnxruntime>=1.32.0",
     "pillow>=13.0.0",
+    "pyarrow>=26.0.1",
     "pydantic>=2.9",
+    "rapidocr>=3.10.1",
 ]
 
 [dependency-groups]

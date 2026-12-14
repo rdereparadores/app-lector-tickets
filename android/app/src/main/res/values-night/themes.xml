@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Con el móvil en modo oscuro la ventana arranca oscura, sin destello blanco. -->
+    <style name="Theme.Tickets" parent="android:Theme.Material.NoActionBar" />
+</resources>

@@ -7,7 +7,7 @@ tags:
 
 # Fuentes
 
-Consultadas el 2026-12-10.
+Consultadas el 2026-12-10, salvo indicación.
 
 ## Unsloth
 
@@ -21,6 +21,7 @@ Consultadas el 2026-12-10.
 
 - [VisionPsy2: sub-1B para on-device](https://huggingface.co/blog/qvac/visionpsy2-blog)
 - [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B)
+- GGUF usados: [qvac/VisionPsy2-850M-GGUF](https://huggingface.co/qvac/VisionPsy2-850M-GGUF), [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF), [unsloth/Qwen3.5-2B-GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF)
 - [NuExtract 3](https://7minai.com/news/nuextract-3-4b-vlm-release/)
 - [numind/NuExtract3-GGUF](https://huggingface.co/numind/NuExtract3-GGUF)
 - [Fine-tune de Qwen3.5-0.8B para tickets](https://dev.to/kai-wen-the-parrot/fine-tuning-qwen35-08b-with-lora-for-local-receipt-to-json-extraction-1lnp)
@@ -29,6 +30,13 @@ Consultadas el 2026-12-10.
 - [LFM2 Technical Report](https://arxiv.org/pdf/2511.23404)
 - [Docsumo: modelos OCR 2026](https://www.docsumo.com/blog/best-ocr-models)
 - [WildReceipt](https://arxiv.org/pdf/2103.14470)
+
+## Datos y etiquetado
+
+- [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2), consultado el 2026-12-13
+- [Label Studio](https://labelstud.io/)
+- [RapidOCR](https://github.com/RapidAI/RapidOCR)
+- [ANLS*: librería oficial](https://github.com/deepopinion/anls_star_metric)
 
 ## Android y despliegue
 
@@ -46,3 +54,13 @@ Consultadas el 2026-12-10.
 - [tricount-mcp](https://pypi.org/project/tricount-mcp/)
 - [tricount-flow](https://github.com/fetmo/tricount-flow)
 - [Ayuda de Tricount](https://help.tricount.com/articles/how-can-i-manage-my-tricounts-and-expenses)
+
+Consultadas el 2026-12-14:
+
+- [tricount-api](https://pypi.org/project/tricount-api/) y su [API.md](https://github.com/elrandar/tricount-api/blob/main/API.md)
+- [Ayuda de Tricount: índice](https://help.tricount.com/categories/knowledge)
+- [Ayuda de Tricount: pagos de bunq como gastos](https://help.tricount.com/articles/add-bunq-payments-as-expenses)
+- [Términos de Tricount](https://tricount.com/en/terms)
+- [API de Splitwise y sus términos](https://dev.splitwise.com/)
+- `https://www.tricount.com/en/api`: devuelve 404.
+- Intents de la app Tricount 14.10.1, leídos en el Fold7 con `adb shell dumpsys package com.tribab.tricount.android`.
