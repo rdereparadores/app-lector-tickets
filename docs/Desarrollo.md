@@ -395,7 +395,7 @@ Probado en el Fold7 contra un tricount de prueba (enlazar, enviar, leer del serv
 
 Limpieza de herramientas y cachés que ya no se usaban y refactorización de la app: una pantalla por fichero, el estado separado del ViewModel y todo el dinero por un único módulo. Tras ella, 52 tests de JVM y 292 de Python pasan, y la app se volvió a probar en el Fold7.
 
-La presentación de la defensa está en `presentacion/`: una web de 20 diapositivas animadas con Remotion, que se pasa con un pasadiapositivas, y un guion de diez minutos con demo (`presentacion/GUION.md`). Da más peso a lo que pide la asignatura: dataset, aumento de datos, fine-tune, hiperparámetros e inferencia en el móvil.
+La presentación de la defensa está en `presentacion/`: una web de 21 diapositivas animadas con Remotion, que se pasa con un pasadiapositivas, y un guion de diez minutos con demo (`presentacion/GUION.md`). Da más peso a lo que pide la asignatura: dataset, aumento de datos, fine-tune, hiperparámetros e inferencia en el móvil.
 
 ## 10. Limitaciones
 

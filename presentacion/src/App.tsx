@@ -12,6 +12,27 @@ const fromHash = (): number => {
 const NEXT = new Set(["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"]);
 const PREVIOUS = new Set(["ArrowLeft", "ArrowUp", "PageUp", "Backspace"]);
 
+/** Todas las diapositivas terminadas, una por página: `?pdf` en la dirección, para imprimir a PDF. */
+export const Print: FC = () => (
+  <>
+    <style>{"@page { size: 1920px 1080px; margin: 0; } html, body, #root { height: auto !important; overflow: visible !important; }"}</style>
+    {SLIDES.map((slide, index) => (
+      <div key={slide.name} style={{ width: 1920, height: 1080, overflow: "hidden", breakAfter: "page", breakInside: "avoid" }}>
+        <Thumbnail
+          component={slide.component}
+          durationInFrames={DURATION}
+          fps={FPS}
+          compositionWidth={1920}
+          compositionHeight={1080}
+          frameToDisplay={DURATION - 1}
+          inputProps={{ n: index + 1, total: SLIDES.length }}
+          style={{ width: 1920, height: 1080 }}
+        />
+      </div>
+    ))}
+  </>
+);
+
 export const App: FC = () => {
   // `forward` decide si la diapositiva entra animada o se enseña ya terminada (al volver atrás).
   const [state, setState] = useState({ index: fromHash(), forward: true, replay: 0 });

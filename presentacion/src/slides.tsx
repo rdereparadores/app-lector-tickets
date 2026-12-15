@@ -52,6 +52,38 @@ const Title: FC<SlideProps> = () => (
   </Page>
 );
 
+const CHORES = ["Leer el ticket línea a línea", "Sumar lo de cada uno", "Teclear los importes"];
+
+const Motivation: FC<SlideProps> = (p) => (
+  <Frame {...p} section="Motivación" title="Cada café acaba en hacer cuentas a mano">
+    <Fill />
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <In at={8} style={{ position: "relative" }}>
+        <MiniTicket width={190} rows={6} />
+        <Under>el café de cada día</Under>
+      </In>
+      <Arrow at={18} length={150} label="a mano" />
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+        {CHORES.map((chore, i) => (
+          <In key={chore} at={26 + i * 10}>
+            <div style={{ display: "flex", alignItems: "center", gap: 24, border: `3px solid ${C.ink}`, backgroundColor: "#fff", padding: "20px 28px" }}>
+              <div style={{ fontFamily: MONO, fontSize: 26, color: C.accent }}>{String(i + 1).padStart(2, "0")}</div>
+              <div style={{ fontFamily: DISPLAY, fontSize: 38, fontWeight: 600 }}>{chore}</div>
+            </div>
+          </In>
+        ))}
+      </div>
+      <Arrow at={58} length={150} />
+      <Box at={64} accent title="Tricount" sub="gastos del grupo" style={{ flex: "0 0 300px", alignSelf: "center" }} />
+    </div>
+    <Fill />
+    <Takeaway at={78}>
+      Cafetería de Derecho, a diario: <Mark at={88}>las mismas cuentas cada vez</Mark>.
+    </Takeaway>
+    <div style={{ height: 34 }} />
+  </Frame>
+);
+
 const Problem: FC<SlideProps> = (p) => (
   <Frame {...p} section="Planteamiento" title="De la foto al JSON, sin que la foto salga del móvil">
     <Fill />
@@ -110,7 +142,7 @@ const DataSources: FC<SlideProps> = (p) => (
         </In>
       </div>
       <div style={{ flex: 1, alignSelf: "center", paddingBottom: 60 }}>
-        <div style={{ display: "flex", alignItems: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
           <In at={46} style={{ position: "relative" }}>
             <MiniTicket width={150} style={{ borderColor: C.accent }} />
             <Under>1 real</Under>
@@ -746,13 +778,21 @@ const End: FC<SlideProps> = (p) => (
     </div>
     <Fill />
     <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 34 }}>
-      <div style={{ maxWidth: 900 }}>
+      <div style={{ maxWidth: 620 }}>
         <Takeaway at={64}>
           Lo siguiente: <Mark at={74}>más tickets reales</Mark>.
         </Takeaway>
       </div>
       <In at={80}>
-        <div style={{ fontFamily: DISPLAY, fontSize: 140, fontWeight: 600, lineHeight: 1, letterSpacing: -4, color: C.accent }}>¿Preguntas?</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 120, fontWeight: 600, lineHeight: 1, letterSpacing: -4, color: C.accent }}>¿Preguntas?</div>
+      </In>
+      <In at={90}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+          <div style={{ border: `3px solid ${C.ink}`, backgroundColor: "#fff", padding: 14 }}>
+            <Img src={staticFile("qr-repo.svg")} style={{ width: 170, height: 170, display: "block" }} />
+          </div>
+          <div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: 2, textTransform: "uppercase", color: C.soft }}>Código en GitHub</div>
+        </div>
       </In>
     </div>
   </Frame>
@@ -761,6 +801,7 @@ const End: FC<SlideProps> = (p) => (
 /** Las diapositivas, en orden. El guion de cada una está en GUION.md. */
 export const SLIDES: { name: string; component: FC<SlideProps> }[] = [
   { name: "Portada", component: Title },
+  { name: "Motivación", component: Motivation },
   { name: "Planteamiento", component: Problem },
   { name: "Dataset: origen", component: DataSources },
   { name: "Dataset: etiquetas y particiones", component: DataLabels },
