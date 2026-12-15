@@ -125,11 +125,12 @@ const Problem: FC<SlideProps> = (p) => (
 
 const DataSources: FC<SlideProps> = (p) => (
   <Frame {...p} section="1 · Dataset" title="630 imágenes: 38 reales y 592 sintéticas">
-    <div style={{ display: "flex", gap: 80, flex: 1 }}>
-      <div>
+    <Fill />
+    <div style={{ display: "flex", gap: 80, alignItems: "center", marginBottom: 70 }}>
+      <div style={{ position: "relative" }}>
         <Waffle at={10} total={630} marked={38} rows={18} />
-        <In at={50}>
-          <div style={{ display: "flex", gap: 40, fontSize: 30, marginTop: 22 }}>
+        <In at={50} style={{ position: "absolute", top: "100%", left: 0 }}>
+          <div style={{ display: "flex", gap: 40, fontSize: 30, marginTop: 22, whiteSpace: "nowrap" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <div style={{ width: 26, height: 26, backgroundColor: C.accent }} />
               <b>38</b> reales
@@ -141,7 +142,7 @@ const DataSources: FC<SlideProps> = (p) => (
           </div>
         </In>
       </div>
-      <div style={{ flex: 1, alignSelf: "center", paddingBottom: 60 }}>
+      <div style={{ flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
           <In at={46} style={{ position: "relative" }}>
             <MiniTicket width={150} style={{ borderColor: C.accent }} />
@@ -159,6 +160,7 @@ const DataSources: FC<SlideProps> = (p) => (
         </div>
       </div>
     </div>
+    <Fill />
   </Frame>
 );
 
@@ -784,12 +786,12 @@ const End: FC<SlideProps> = (p) => (
         </Takeaway>
       </div>
       <In at={80}>
-        <div style={{ fontFamily: DISPLAY, fontSize: 120, fontWeight: 600, lineHeight: 1, letterSpacing: -4, color: C.accent }}>¿Preguntas?</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 110, fontWeight: 600, lineHeight: 1, letterSpacing: -4, color: C.accent }}>¿Preguntas?</div>
       </In>
       <In at={90}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
           <div style={{ border: `3px solid ${C.ink}`, backgroundColor: "#fff", padding: 14 }}>
-            <Img src={staticFile("qr-repo.svg")} style={{ width: 170, height: 170, display: "block" }} />
+            <Img src={staticFile("qr-repo.svg")} style={{ width: 260, height: 260, display: "block" }} />
           </div>
           <div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: 2, textTransform: "uppercase", color: C.soft }}>Código en GitHub</div>
         </div>
